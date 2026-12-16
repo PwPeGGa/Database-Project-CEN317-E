@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-white"><h5 class="mb-0">My Customer Profile (Update / Delete)</h5></div>
+      <div class="card-body">
+        <form method="POST" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label class="form-label">Email (Read-Only)</label>
+            <input type="email" class="form-control" value="{{ customer.email }}" disabled>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="full_name" class="form-control" value="{{ customer.full_name }}" required minlength="3">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Phone Number</label>
+            <input type="text" name="phone_number" class="form-control" value="{{ customer.phone_number }}" required minlength="7">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Loyalty Points</label>
+            <input type="number" name="loyalty_points" class="form-control" value="{{ customer.loyalty_points }}" min="0" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 mb-2">Update Profile</button>
+        </form>
+        <form method="POST" action="{{ url_for('auth.delete_account') }}" onsubmit="return confirm('Delete your account permanently?');">
+          <button type="submit" class="btn btn-outline-danger w-100">Delete My Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-header"><h5 class="mb-0">Registered Customers Directory (Read)</h5></div>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Points</th></tr></thead>
+          <tbody>
+            {% for c in all_customers %}
+            <tr>
+              <td>{{ c.customer_id }}</td>
+              <td>{{ c.full_name }}</td>
+              <td>{{ c.email }}</td>
+              <td>{{ c.phone_number }}</td>
+              <td>{{ c.loyalty_points }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

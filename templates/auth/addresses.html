@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white"><h5 class="mb-0">Add New Address</h5></div>
+      <div class="card-body">
+        <form method="POST" class="needs-validation" novalidate>
+          <div class="mb-2">
+            <label class="form-label">Address Title</label>
+            <input type="text" name="address_title" class="form-control" placeholder="Home / Campus" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">City</label>
+            <input type="text" name="city" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">District</label>
+            <input type="text" name="district" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Postal Code</label>
+            <input type="text" name="postal_code" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Street Address</label>
+            <textarea name="street_address" class="form-control" rows="2" required></textarea>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="is_default" id="isDefaultCheck">
+            <label class="form-check-label" for="isDefaultCheck">Set as Default Address</label>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Save Address</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-header"><h5 class="mb-0">Saved Addresses (CRUD)</h5></div>
+      <div class="card-body">
+        {% for a in addresses %}
+        <div class="border rounded p-3 mb-3 bg-white">
+          <form method="POST" action="{{ url_for('auth.update_address', address_id=a.address_id) }}">
+            <div class="row g-2 mb-2">
+              <div class="col-md-4">
+                <input type="text" name="address_title" class="form-control form-control-sm" value="{{ a.address_title }}" required>
+              </div>
+              <div class="col-md-3">
+                <input type="text" name="city" class="form-control form-control-sm" value="{{ a.city }}" required>
+              </div>
+              <div class="col-md-3">
+                <input type="text" name="district" class="form-control form-control-sm" value="{{ a.district }}" required>
+              </div>
+              <div class="col-md-2">
+                <input type="text" name="postal_code" class="form-control form-control-sm" value="{{ a.postal_code }}" required>
+              </div>
+            </div>
+            <div class="mb-2">
+              <textarea name="street_address" class="form-control form-control-sm" rows="2" required>{{ a.street_address }}</textarea>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="is_default" {% if a.is_default %}checked{% endif %}>
+                <label class="form-check-label small">Default Address</label>
+              </div>
+              <div>
+                <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+          </form>
+                <form method="POST" action="{{ url_for('auth.delete_address', address_id=a.address_id) }}" class="d-inline">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+              </div>
+            </div>
+        </div>
+        {% else %}
+          <p class="text-muted mb-0">No addresses saved yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

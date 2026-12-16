@@ -1,0 +1,6 @@
+﻿__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+online_retail_II.xlsx
