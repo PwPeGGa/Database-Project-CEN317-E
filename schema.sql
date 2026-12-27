@@ -1,3 +1,6 @@
+-- Author / Owner: Muhammet Serhat Baskan (820210311)
+-- Tables: customers & customer_addresses (Serhat), products & product_reviews (Ahmet Ekici), orders & order_items (Ahmet Emin Tepe)
+
 DROP TABLE IF EXISTS order_items CASCADE;
 DROP TABLE IF EXISTS orders CASCADE;
 DROP TABLE IF EXISTS product_reviews CASCADE;

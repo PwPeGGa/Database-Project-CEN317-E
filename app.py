@@ -1,3 +1,5 @@
+# Author / Owner: Muhammet Serhat Baskan (820210311)
+
 from flask import Flask, redirect, url_for
 from routes.auth_routes import auth_bp
 from routes.product_routes import product_bp

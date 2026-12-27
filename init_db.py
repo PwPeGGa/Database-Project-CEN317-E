@@ -1,3 +1,5 @@
+# Author / Owner: Muhammet Serhat Baskan (820210311)
+
 from db import get_connection
 
 def run_schema():

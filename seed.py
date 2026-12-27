@@ -1,3 +1,5 @@
+# Author / Owner: Muhammet Serhat Baskan (820210311)
+
 import os
 import urllib.request
 import zipfile

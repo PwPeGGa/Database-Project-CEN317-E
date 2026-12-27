@@ -1,0 +1,58 @@
+<!-- Author / Owner: Ahmet Emin Tepe (820260714) -->
+<!-- Tables: orders, order_items -->
+
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3 mb-4">
+  {% for st in stats %}
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center">
+      <div class="card-body">
+        <h6 class="text-muted">{{ st.order_status }}</h6>
+        <h4>{{ st.order_count }} Orders</h4>
+        <span class="text-success fw-bold">&pound;{{ "%.2f"|format(st.revenue) }}</span>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Orders Management</h5>
+    <form method="GET" class="d-flex gap-2">
+      <select name="status" class="form-select form-select-sm">
+        <option value="">All Statuses</option>
+        {% for s in ["Preparing", "Shipped", "Delivered", "Cancelled"] %}
+        <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-sm btn-primary">Filter</button>
+    </form>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Payment</th><th>Status</th><th>Tracking</th><th>Total</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td><strong>{{ o.invoice_no }}</strong></td>
+          <td>{{ o.full_name }}</td>
+          <td>{{ o.order_date.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>{{ o.payment_method }}</td>
+          <td><span class="badge bg-info text-dark">{{ o.order_status }}</span></td>
+          <td><code>{{ o.tracking_number }}</code></td>
+          <td><strong>&pound;{{ "%.2f"|format(o.total_amount) }}</strong></td>
+          <td class="text-nowrap">
+            <a href="{{ url_for('order.order_detail', order_id=o.order_id) }}" class="btn btn-sm btn-outline-primary">Details</a>
+            <form method="POST" action="{{ url_for('order.delete_order', order_id=o.order_id) }}" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

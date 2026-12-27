@@ -1,3 +1,5 @@
+# Author / Owner: Muhammet Serhat Baskan (820210311)
+
 import psycopg2
 from psycopg2.extras import RealDictCursor
 
